@@ -1,0 +1,355 @@
+WHAT THIS PROJECT TEACHES
+=========================
+A Nike Jacket Landing Page — explained in plain English.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT IS THIS PROJECT?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This is a one-page website that shows 4 colourful Nike jackets.
+You can slide through the jackets like swiping on a phone.
+The header sticks to the top as you scroll.
+On mobile, the menu hides behind a hamburger button.
+When the page loads, the text and jacket image animate in smoothly.
+
+Three files run the whole thing:
+  index.html  — the skeleton (what exists)
+  styles.css  — the skin     (how it looks)
+  main.js     — the brain    (what it does)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LESSON 1 — HOW TO LINK OUTSIDE TOOLS (index.html)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+You do not have to build everything yourself.
+Other people have already built icons, sliders, and animation tools.
+You just link to them — like plugging in an extension cord.
+
+  CSS links go in the <head> (load BEFORE the page appears):
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css">
+    ↑ This gives us hundreds of ready-made icons (search, bag, menu, close).
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    ↑ This styles the sliding carousel automatically.
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+    ↑ This is OUR own style file — always link it LAST so it can override the others.
+
+  JS links go at the BOTTOM of <body> (load AFTER the page appears):
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    ↑ GSAP is the animation engine. It moves things on screen.
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    ↑ Swiper is the sliding engine. It makes cards swipeable.
+
+    <script src="assets/js/main.js"></script>
+    ↑ OUR own code — always link it LAST so GSAP and Swiper are already loaded when ours runs.
+
+  RULE TO REMEMBER:
+  Your own files always link LAST. Outside tools come before them.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LESSON 2 — CSS VARIABLES (styles.css)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Instead of typing the same colour or size in 50 different places,
+you store it once in a variable and use the name everywhere.
+Change the variable once — everything updates at once.
+
+  :root {
+    --white-color: hsl(0, 0%, 100%);
+    --black-color: hsl(0, 0%, 0%);
+    --bigger-font-size: 1.75rem;
+  }
+
+  :root means "store this for the whole page".
+  -- at the start means "this is a variable".
+
+  Using a variable:
+
+    color: var(--white-color);
+    ↑ Instead of writing hsl(0, 0%, 100%) every time, you write var(--white-color).
+
+  RULE TO REMEMBER:
+  Variables live in :root. You use them with var(--name).
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LESSON 3 — GRADIENTS (styles.css)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A gradient is a background that blends from one colour into another.
+Each jacket slide has its own gradient so the background matches the jacket.
+
+  --green-color-gradient: linear-gradient(135deg, hsl(98, 63%, 37%) 0%, hsl(97, 45%, 71%) 100%);
+
+  Breaking that apart:
+    linear-gradient  — colour goes in a straight line
+    135deg           — the direction (like a clock angle — 135 is bottom-left to top-right)
+    hsl(98, 63%, 37%) 0%   — this colour starts at the left edge
+    hsl(97, 45%, 71%) 100% — this colour ends at the right edge
+
+  Applying it to a slide:
+
+    .home__card:nth-child(1) { background: var(--green-color-gradient); }
+    .home__card:nth-child(2) { background: var(--orange-color-gradient); }
+
+  nth-child(1) means "the first card", nth-child(2) means "the second card", and so on.
+
+  RULE TO REMEMBER:
+  Gradients go from colour A at 0% to colour B at 100%.
+  nth-child lets you style each card differently without giving them different class names.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LESSON 4 — RESPONSIVE TYPOGRAPHY (styles.css)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Text should be smaller on a phone and bigger on a wide screen.
+You set the small size first, then use a media query to make it bigger.
+
+  Default (phone):
+    --bigger-font-size: 1.75rem;   ← about 28px
+
+  When screen is 1150px or wider (desktop):
+    @media (width >= 1150px) {
+      :root {
+        --bigger-font-size: 2.5rem;   ← about 40px
+      }
+    }
+
+  @media means "only apply this when the screen matches this condition".
+  Because the variable changes, every element using var(--bigger-font-size) grows automatically.
+
+  RULE TO REMEMBER:
+  Write for phones first. Use @media to scale up for bigger screens.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LESSON 5 — THE FIXED HEADER (styles.css)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The header stays at the top even when you scroll down.
+That is called a fixed header.
+
+  .header {
+    position: fixed;   ← does not scroll with the page
+    width: 100%;       ← stretches across the full screen
+    top: 0;            ← sits at the very top
+    left: 0;
+    z-index: 100;      ← floats above everything else on the page
+  }
+
+  z-index is like floors in a building.
+  100 means it is on the 100th floor — way above other content.
+
+  When the user scrolls down, JavaScript adds a class called scroll-header:
+
+    .scroll-header {
+      background-color: var(--white-color);
+      box-shadow: 0 2px 16px hsla(0, 0%, 0%, .1);
+    }
+
+  Before scrolling: header is transparent (see-through).
+  After scrolling:  header turns white with a soft shadow.
+
+  RULE TO REMEMBER:
+  position: fixed keeps something locked on screen while the rest scrolls.
+  z-index controls what appears on top of what.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LESSON 6 — THE MOBILE MENU (styles.css + main.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+On a phone, the nav links hide off the right side of the screen.
+When the hamburger button is tapped, the menu slides in.
+When the X button is tapped, it slides back out.
+
+  CSS — hiding the menu:
+    .nav__menu {
+      position: fixed;
+      right: -100%;    ← pushed 100% off the right edge — invisible
+      transition: right .4s;   ← when right changes, animate over 0.4 seconds
+    }
+
+  CSS — showing the menu:
+    .show-menu {
+      right: 0;   ← moved back onto the screen
+    }
+
+  JavaScript — adding and removing that class:
+    navToggle.addEventListener('click', () => navMenu.classList.add('show-menu'))
+    navClose.addEventListener('click',  () => navMenu.classList.remove('show-menu'))
+
+  addEventListener means "listen for a click, then do this".
+  classList.add    puts a CSS class onto an element.
+  classList.remove takes a CSS class off an element.
+
+  RULE TO REMEMBER:
+  Hide things with right: -100%. Show them by setting right: 0.
+  JavaScript just adds or removes a class — CSS does the actual animation.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LESSON 7 — THE SWIPER CAROUSEL (main.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Swiper turns a row of cards into a slider you can swipe or click through.
+You only need a few lines to start it.
+
+  const swiperHome = new Swiper('.home__swiper', {
+    loop: true,
+    grabCursor: true,
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+  })
+
+  new Swiper('.home__swiper', {...})
+    — find the element with class home__swiper and turn it into a slider.
+
+  loop: true
+    — when you reach the last slide, wrap back to the first (no dead end).
+
+  grabCursor: true
+    — the mouse cursor turns into a grabbing hand to hint that it is draggable.
+
+  pagination
+    — add dot indicators at the bottom so the user knows which slide they are on.
+
+  RULE TO REMEMBER:
+  Swiper needs three things in the HTML: a wrapper div, a swiper-wrapper div inside it,
+  and swiper-slide on each card. The JS just points to the wrapper and switches it on.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LESSON 8 — SCROLL-TRIGGERED HEADER (main.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The header background appears only after the user scrolls 50 pixels down.
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scroll-header', window.scrollY >= 50)
+  })
+
+  window.addEventListener('scroll', ...)
+    — every time the user scrolls, run this code.
+
+  window.scrollY
+    — how many pixels the user has scrolled from the top.
+
+  classList.toggle('scroll-header', true/false)
+    — add the class when the condition is true, remove it when false.
+    — one line does the job of both add AND remove.
+
+  RULE TO REMEMBER:
+  toggle with a condition is smarter than separate add/remove.
+  If condition is true → class is added. If false → class is removed. Automatic.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LESSON 9 — GSAP ANIMATIONS (main.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GSAP animates elements when the page loads.
+gsap.from means "start FROM this state, then animate to normal".
+
+  gsap.from('.home__title',    { opacity: 0, y: -30, duration: 1, delay: .3 })
+  gsap.from('.home__subtitle', { opacity: 0, y: -20, duration: 1, delay: .5 })
+  gsap.from('.home__button',   { opacity: 0, y:  20, duration: 1, delay: .7 })
+  gsap.from('.home__img',      { opacity: 0, x: 100, duration: 1, delay: .5 })
+
+  opacity: 0   — start invisible, fade into full opacity.
+  y: -30       — start 30px above its real position, slide down into place.
+  y:  20       — start 20px below its real position, slide up into place.
+  x: 100       — start 100px to the right, slide left into place.
+  duration: 1  — the animation takes 1 second.
+  delay: .3    — wait 0.3 seconds before starting (so each element enters one after another).
+
+  The jacket image slides in from the right (x: 100).
+  The title drops down from above (y: -30).
+  The button rises up from below (y: 20).
+  They all stagger because their delays are different (.3, .5, .7).
+
+  RULE TO REMEMBER:
+  gsap.from starts FROM the values you give and animates TO the element's normal position.
+  Stagger delays (0.3, 0.5, 0.7) make elements enter one at a time instead of all at once.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LESSON 10 — FILE STRUCTURE (the folder)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A tidy folder is part of good code. This project uses:
+
+  project-folder/
+  │
+  ├── index.html              ← the only HTML file (one-page site)
+  │
+  └── assets/                ← everything the HTML needs
+      ├── css/
+      │   └── styles.css     ← all the styles
+      ├── js/
+      │   └── main.js        ← all the JavaScript
+      └── img/
+          ├── jacket-1.png   ← green jacket
+          ├── jacket-2.png   ← orange jacket
+          ├── jacket-3.png   ← blue jacket
+          ├── jacket-4.png   ← purple jacket
+          ├── logo-nike.svg  ← the swoosh
+          ├── logo-nike-name.svg
+          └── favicon.png    ← the small icon in the browser tab
+
+  RULE TO REMEMBER:
+  index.html lives at the root. Everything else goes inside assets/.
+  Keep css, js, and img in their own sub-folders — never mix them.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE BIG PICTURE — HOW ALL THREE FILES TALK TO EACH OTHER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  index.html gives every element a class name.
+    Example: class="nav__menu" id="nav-menu"
+
+  styles.css reads those class names and decides how they look.
+    Example: .nav__menu { right: -100%; }
+
+  main.js reads the id names and decides what happens when you click.
+    Example: document.getElementById('nav-menu') → then adds or removes a class.
+
+  So the flow is always:
+    HTML names the thing → CSS styles the thing → JS controls the thing.
+
+  They never need to repeat themselves.
+  HTML does not write styles. CSS does not write logic. JS does not write content.
+  Each file has one job.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUICK-REFERENCE CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  position: fixed          → sticks to the screen while you scroll
+  z-index: 100             → floats above other elements
+  right: -100%             → hides something off the right edge of the screen
+  right: 0                 → brings it back onto the screen
+  transition: right .4s    → animates the change over 0.4 seconds
+  :root { --name: value }  → stores a value as a variable
+  var(--name)              → uses that stored value
+  @media (width >= 1150px) → only applies when the screen is this wide or wider
+  nth-child(2)             → targets the second child element
+  classList.add('x')       → puts class x onto an element
+  classList.remove('x')    → takes class x off an element
+  classList.toggle('x', c) → adds x when c is true, removes it when c is false
+  window.scrollY           → how many pixels the user has scrolled
+  gsap.from(el, {})        → animates FROM the given values TO the element's real position
+  new Swiper('.el', {})    → turns the element into a swipeable carousel
+  loop: true               → carousel wraps from last slide back to first
